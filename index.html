@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speicher-Schnellcheck · Testseite</title>
+<style>
+  body { margin: 0; background: #f3f5f8; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; }
+  main { max-width: 680px; margin: 24px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 20px; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; } .card > p { margin: 0 0 16px; color: #5f6670; }
+  pre { background: #fff; border-radius: 8px; padding: 12px; font-size: 12px; overflow: auto; }
+  h1 { font-size: 18px; } h3 { font-size: 14px; margin-top: 24px; }
+</style>
+<script src="speicher-schnellcheck.js"></script>
+</head>
+<body>
+<main>
+  <h1>Testseite: Speicher-Schnellcheck als epilot Custom Block</h1>
+  <div class="card">
+    <h2>Lohnt sich ein Batteriespeicher für Ihren Betrieb?</h2>
+    <p>Überschrift und Einleitung setzt die Journey im Block, hier nur zur Ansicht.</p>
+    <einklang-speicher-check id="block" args='[{"key":"akzentfarbe","value":"#e2001a"}]'></einklang-speicher-check>
+  </div>
+  <h3>Was der Block per setValue meldet</h3>
+  <pre id="out">–</pre>
+</main>
+<script>
+  document.getElementById("block").setValue = v => { document.getElementById("out").textContent = JSON.stringify(v, null, 2); };
+</script>
+</body>
+</html>
